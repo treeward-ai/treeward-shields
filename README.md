@@ -9,6 +9,7 @@ Each directory under `shields/` contains only the defensive mitigation source (e
 | Shield | CVE | Kind | Target | Summary |
 | --- | --- | --- | --- | --- |
 | [`cve-2026-114938-java-base64`](shields/cve-2026-114938-java-base64/) | `CVE-2026-114938` | `java` | OpenJDK `Base64$Decoder.decode0` | Java agent guarding `decode0` against the x86_64 AVX-512 VBMI tail-underflow shape while preserving normal Base64 decoding. |
+| [`cve-2026-109618-php-apache-noexec`](shields/cve-2026-109618-php-apache-noexec/) | `CVE-2026-109618` / `CVE-2026-109619` | `bpf` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from tasks with `comm == "apache2"` (mod_php), preventing the PHP2Shell pre-auth RCE from spawning commands while the application keeps serving. |
 | [`cve-2026-123007-nginx-worker-noexec`](shields/cve-2026-123007-nginx-worker-noexec/) | `CVE-2026-123007` | `bpf` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from tasks with `comm == "nginx"`, preventing worker RCE from spawning commands while normal HTTP/2 serving continues. |
 | [`cve-2026-31431-alg-splice-block`](shields/cve-2026-31431-alg-splice-block/) | `CVE-2026-31431` | `bpf` | Linux `lsm/socket_sendmsg` | eBPF LSM shield refusing zero-copy splice (`MSG_SPLICE_PAGES`) into `AF_ALG` sockets while preserving ordinary copying `sendmsg`. |
 
