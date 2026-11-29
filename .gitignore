@@ -1,0 +1,10 @@
+# Build outputs
+*.upatch
+*.jar
+*.class
+*.o
+build/
+out/
+
+# OS
+.DS_Store
