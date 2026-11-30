@@ -14,6 +14,7 @@ Each directory under `shields/` contains only the defensive mitigation source (e
 | [`cve-2026-31431-alg-splice-block`](shields/cve-2026-31431-alg-splice-block/) | `CVE-2026-31431` | `bpf` | Linux `lsm/socket_sendmsg` | eBPF LSM shield refusing zero-copy splice (`MSG_SPLICE_PAGES`) into `AF_ALG` sockets while preserving ordinary copying `sendmsg`. |
 | [`cve-2026-90436-axis-java-noexec`](shields/cve-2026-90436-axis-java-noexec/) | `CVE-2026-90436` | `bpf` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from the Tomcat/Axis JVM (current task or forking group leader `comm == "java"`), blocking SOAP-fault gadget command execution while the servlet keeps serving. |
 | [`cve-2026-135736-ffmpeg-deband-coupling`](shields/cve-2026-135736-ffmpeg-deband-coupling/) | `CVE-2026-135736` | `bpf` | uprobe on `libavfilter.so.9:avfilter_process_command` | eBPF uprobe reporting the FFmpeg `deband coupling` command on a chroma-subsampled input (detection; the process still crashes). |
+| [`cve-2026-82303-elasticsearch-lz4-bounded`](shields/cve-2026-82303-elasticsearch-lz4-bounded/) | `CVE-2026-82303` | `java` | Elasticsearch `Lz4TransportDecompressor.decodeBlock` | Java agent bounding LZ4 transport block decompression to the block's declared `compressedLength`, so a pre-auth transport frame cannot over-read adjacent heap bytes. |
 
 ## Structure
 
