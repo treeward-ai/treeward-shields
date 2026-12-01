@@ -25,6 +25,7 @@ Each directory under `shields/` contains only the defensive mitigation source (e
 | [`cve-2026-82303-elasticsearch-lz4-bounded`](shields/cve-2026-82303-elasticsearch-lz4-bounded/) | `CVE-2026-82303` | `java` | `full` | Elasticsearch `Lz4TransportDecompressor.decodeBlock` | Java agent bounding LZ4 transport block decompression to the block's declared `compressedLength`, so a pre-auth transport frame cannot over-read adjacent heap bytes. |
 | [`cve-2026-98432-tcp-ipv4-options-drop`](shields/cve-2026-98432-tcp-ipv4-options-drop/) | `CVE-2026-98432` | `bpf` | `mitigation` | XDP `xdp/8` (VM NIC class) | XDP shield dropping inbound IPv4 TCP SYNs that carry IPv4 header options, so the retransmitted-SYN path never reads a freed request-socket options block. |
 | [`cve-2026-111497-brotli`](shields/cve-2026-111497-brotli/) | `CVE-2026-111497` | `bpf` | `detection` | uprobe on `libbrotlidec.so.1.1.0:BrotliDecoderDecompressStream` | eBPF uprobe reporting the invalid literal block-switch state left by the 22-byte trigger in Brotli 1.1.0. The decoder keeps its vulnerable path; the library patch is what stops the livelock and the 16 MiB amplification. |
+| [`cve-2026-140097-vite-devmode`](shields/cve-2026-140097-vite-devmode/) | `CVE-2026-140097` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping the Vite dev-server virtual-module id when it carries a template-literal backtick, so the crafted request never reaches the unescaped interpolation: no `/@fs` file disclosure and no `evalValue()` command. |
 
 ## Structure
 
