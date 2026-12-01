@@ -16,6 +16,7 @@ Each directory under `shields/` contains only the defensive mitigation source (e
 | [`cve-2026-135736-ffmpeg-deband-coupling`](shields/cve-2026-135736-ffmpeg-deband-coupling/) | `CVE-2026-135736` | `bpf` | uprobe on `libavfilter.so.9:avfilter_process_command` | eBPF uprobe reporting the FFmpeg `deband coupling` command on a chroma-subsampled input (detection; the process still crashes). |
 | [`cve-2026-82303-elasticsearch-lz4-bounded`](shields/cve-2026-82303-elasticsearch-lz4-bounded/) | `CVE-2026-82303` | `java` | Elasticsearch `Lz4TransportDecompressor.decodeBlock` | Java agent bounding LZ4 transport block decompression to the block's declared `compressedLength`, so a pre-auth transport frame cannot over-read adjacent heap bytes. |
 | [`cve-2026-98432-tcp-ipv4-options-drop`](shields/cve-2026-98432-tcp-ipv4-options-drop/) | `CVE-2026-98432` | `bpf` | XDP `xdp/8` (VM NIC class) | XDP shield dropping inbound IPv4 TCP SYNs that carry IPv4 header options, so the retransmitted-SYN path never reads a freed request-socket options block. |
+| [`cve-2026-111497-brotli`](shields/cve-2026-111497-brotli/) | `CVE-2026-111497` | `bpf` | uprobe on `libbrotlidec.so.1.1.0:BrotliDecoderDecompressStream` | eBPF uprobe reporting the invalid literal block-switch state left by the 22-byte trigger in Brotli 1.1.0 (detection; the decoder keeps its vulnerable path). |
 
 ## Structure
 
