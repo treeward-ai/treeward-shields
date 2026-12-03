@@ -2,7 +2,7 @@
 
 Public catalog of verified defensive runtime shields for [Treeward](https://treeward.ai) and Shirudo.
 
-Each directory under `shields/` contains only the defensive mitigation source (eBPF LSM, uprobe or XDP program, or Java agent), its `Beefile` packaging manifest, metadata, and documented scope/limitations. Exploit reproducers and lab harnesses are intentionally kept out of this repository.
+Each directory under `shields/` contains the defensive mitigation source (eBPF LSM, uprobe or XDP program, or Java agent), its `Beefile` packaging manifest, metadata, and documented scope/limitations. Where the before/after was validated in the lab, the entry also carries a self-contained `recipe/` — installer, reproducer, build script, signed artifact and the recorded transcripts — so the result can be reproduced without the control plane.
 
 ## Coverage labels
 
@@ -28,9 +28,12 @@ Each directory under `shields/` contains only the defensive mitigation source (e
 | [`cve-2026-140097-vite-devmode`](shields/cve-2026-140097-vite-devmode/) | `CVE-2026-140097` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping the Vite dev-server virtual-module id when it carries a template-literal backtick, so the crafted request never reaches the unescaped interpolation: no `/@fs` file disclosure and no `evalValue()` command. |
 | [`cve-2026-125615-mt-wizard-noexec`](shields/cve-2026-125615-mt-wizard-noexec/) | `CVE-2026-125615` | `bpf` | `full` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` of Movable Type's `mt-wizard.cgi`, so the unauthenticated `sendmail_path`/From command execution cannot run; the rest of Movable Type keeps serving. |
 | [`cve-2026-99362-nfs2root`](shields/cve-2026-99362-nfs2root/) | `CVE-2026-99362` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from mm-less kernel threads except `/sbin/modprobe`, `/sbin/nfsdcltrack` and `/sbin/request-key`, removing the `call_usermodehelper()` root-execution endgame of the pre-auth NFSv4 `nfsd` reply-cache overflow while the NFS server keeps serving. |
+| [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/) | `CVE-2026-87902` | `bpf` | `mitigation` | Linux `lsm.s/file_open` | eBPF LSM shield denying the Apache/mod_php worker the open of `*.php` under `/tmp`, cutting the PEAR `config-create` -> `include` execution endgame of the WordPress page-template LFI while pages keep rendering. |
 | [`cve-2026-141591-mcp-fetch-ssrf`](shields/cve-2026-141591-mcp-fetch-ssrf/) | `CVE-2026-141591` | `bpf` | `mitigation` | Linux `lsm/socket_connect` | eBPF LSM shield canonicalising IPv4-mapped IPv6 and refusing loopback, RFC1918/ULA and link-local/metadata `connect()` from the scoped `mcp-fetch-server` process, closing the SSRF validator bypass in 1.1.0 while public fetches keep working. |
 | [`cve-2026-142005-wrenam`](shields/cve-2026-142005-wrenam/) | `CVE-2026-142005` | `java` | `full` | Wren:AM `com.iplanet.jato.util.Encoder.deserialize` | Java agent routing the legacy JATO `jato.clientSession` decode through the vendor 15.3.1 class whitelist, so a non-whitelisted gadget is rejected on every `/ui/` page (needs a JVM restart). |
 | [`cve-2026-142005-wrenam`](shields/cve-2026-142005-wrenam/) | `CVE-2026-142005` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from the Wren:AM JVM (`wrenam.slice` + `mm->exe_file` `java`), removing the deserialization RCE's command-execution endgame while the app keeps serving. No restart. |
+
+Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md).
 
 ## Structure
 
@@ -40,6 +43,7 @@ Each shield directory follows a consistent layout:
 - `shield.yaml` — machine-readable catalog metadata (CVE, kind, target, limitations).
 - `README.md` — what the shield blocks, how it works, build steps, and stated limits.
 - Source files — `*.bpf.c` for eBPF LSM/uprobe/XDP shields, or `src/` + `build.sh` for Java agent shields.
+- `recipe/` — present when a shield has a published reproduction: `setup.sh` builds the vulnerable target, `exploit.sh` is the deterministic before/after probe, `build-test.sh` compiles the shield against the running kernel, and `signed/` + `evidence/` hold the recorded artifact and transcripts.
 
 ## License
 
