@@ -1,5 +1,7 @@
 # Build outputs
 *.upatch
+# ... except the signed artifacts published with a recipe
+!shields/*/recipe/signed/*.upatch
 *.jar
 *.class
 *.o
