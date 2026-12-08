@@ -33,9 +33,11 @@ Each directory under `shields/` contains the defensive mitigation source (eBPF L
 | [`cve-2026-142005-wrenam`](shields/cve-2026-142005-wrenam/) | `CVE-2026-142005` | `java` | `full` | Wren:AM `com.iplanet.jato.util.Encoder.deserialize` | Java agent routing the legacy JATO `jato.clientSession` decode through the vendor 15.3.1 class whitelist, so a non-whitelisted gadget is rejected on every `/ui/` page (needs a JVM restart). |
 | [`cve-2026-142005-wrenam`](shields/cve-2026-142005-wrenam/) | `CVE-2026-142005` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from the Wren:AM JVM (`wrenam.slice` + `mm->exe_file` `java`), removing the deserialization RCE's command-execution endgame while the app keeps serving. No restart. |
 | [`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/) | `CVE-2026-142488` | `bpf` | `mitigation` | Linux `lsm.s/file_open` + `lsm/inode_rename` | eBPF LSM shield denying Weborf's WebDAV COPY destination write and MOVE rename when the client `Destination` resolves outside `/srv/weborf-share`, removing the unauthenticated escaped-destination primitive while reads and in-share COPY/MOVE keep working. |
+| [`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/) | `CVE-2026-142489` | `bpf` | `mitigation` | Linux `lsm.s/file_open` | eBPF LSM shield refusing Weborf's write open when the percent-decoded URI carries CR/LF, so a `%0D%0A`-injected URI can no longer shift the auth-provider frame and a credential-less forged PUT is refused while reads and credentialed writes keep working. |
 
 Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md),
-[`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/recipe/README.md).
+[`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/recipe/README.md),
+[`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/recipe/README.md).
 
 ## Structure
 
