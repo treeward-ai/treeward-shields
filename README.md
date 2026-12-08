@@ -34,7 +34,8 @@ Each directory under `shields/` contains the defensive mitigation source (eBPF L
 | [`cve-2026-142005-wrenam`](shields/cve-2026-142005-wrenam/) | `CVE-2026-142005` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from the Wren:AM JVM (`wrenam.slice` + `mm->exe_file` `java`), removing the deserialization RCE's command-execution endgame while the app keeps serving. No restart. |
 | [`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/) | `CVE-2026-142488` | `bpf` | `mitigation` | Linux `lsm.s/file_open` + `lsm/inode_rename` | eBPF LSM shield denying Weborf's WebDAV COPY destination write and MOVE rename when the client `Destination` resolves outside `/srv/weborf-share`, removing the unauthenticated escaped-destination primitive while reads and in-share COPY/MOVE keep working. |
 
-Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md).
+Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md),
+[`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/recipe/README.md).
 
 ## Structure
 
