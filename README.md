@@ -35,11 +35,13 @@ Each directory under `shields/` contains the defensive mitigation source (eBPF L
 | [`cve-2026-142487-joinly`](shields/cve-2026-142487-joinly/) | `CVE-2026-142487` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from the Joinly MCP server (`comm == "joinly"`) except its own runtime helpers, so the `joinly-settings` unsafe-reflection `Popen` no longer turns an MCP initialize into a host command while normal sessions keep working. |
 | [`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/) | `CVE-2026-142488` | `bpf` | `mitigation` | Linux `lsm.s/file_open` + `lsm/inode_rename` | eBPF LSM shield denying Weborf's WebDAV COPY destination write and MOVE rename when the client `Destination` resolves outside `/srv/weborf-share`, removing the unauthenticated escaped-destination primitive while reads and in-share COPY/MOVE keep working. |
 | [`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/) | `CVE-2026-142489` | `bpf` | `mitigation` | Linux `lsm.s/file_open` | eBPF LSM shield refusing Weborf's write open when the percent-decoded URI carries CR/LF, so a `%0D%0A`-injected URI can no longer shift the auth-provider frame and a credential-less forged PUT is refused while reads and credentialed writes keep working. |
+| [`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/) | `CVE-2026-145650` | `bpf` | `mitigation` | Linux `lsm/inode_mkdir` + `lsm/inode_link` + `lsm/inode_create` | eBPF LSM shield denying pnpm 12's global-virtual-store slot mkdir/link/create when the 64-hex slot directory has no `links` ancestor, so a manifest version containing `../` cannot hardlink the package outside `storeDir/links` while normal install, `pnpm add` and frozen-lockfile installs keep working. |
 
 Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md),
 [`cve-2026-142487-joinly`](shields/cve-2026-142487-joinly/recipe/README.md),
 [`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/recipe/README.md),
-[`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/recipe/README.md).
+[`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/recipe/README.md),
+[`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/recipe/README.md).
 
 ## Structure
 
