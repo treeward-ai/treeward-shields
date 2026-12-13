@@ -37,12 +37,14 @@ Each directory under `shields/` contains the defensive mitigation source (eBPF L
 | [`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/) | `CVE-2026-142489` | `bpf` | `mitigation` | Linux `lsm.s/file_open` | eBPF LSM shield refusing Weborf's write open when the percent-decoded URI carries CR/LF, so a `%0D%0A`-injected URI can no longer shift the auth-provider frame and a credential-less forged PUT is refused while reads and credentialed writes keep working. |
 | [`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/) | `CVE-2026-145650` | `bpf` | `mitigation` | Linux `lsm/inode_mkdir` + `lsm/inode_link` + `lsm/inode_create` | eBPF LSM shield denying pnpm 12's global-virtual-store slot mkdir/link/create when the 64-hex slot directory has no `links` ancestor, so a manifest version containing `../` cannot hardlink the package outside `storeDir/links` while normal install, `pnpm add` and frozen-lockfile installs keep working. |
 | [`cve-2026-120705-geoserver-xxe`](shields/cve-2026-120705-geoserver-xxe/) | `CVE-2026-120705` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping a plaintext WFS 2.0 `GetFeatureById` request whose `ID` carries XML markup, so `StoredQuery.compile()`'s unescaped `${ID}` substitution never reaches the parser as injected FES markup while ordinary WFS queries keep working. |
+| [`cve-2026-137827-apache-http2`](shields/cve-2026-137827-apache-http2/) | `CVE-2026-137827` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from tasks with `comm == "httpd"`, removing the command-execution step of the `mod_http2` host-name-lookup race endgame while HTTP/1.1 and HTTP/2 serving continues. |
 
 Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md),
 [`cve-2026-142487-joinly`](shields/cve-2026-142487-joinly/recipe/README.md),
 [`cve-2026-142488-weborf`](shields/cve-2026-142488-weborf/recipe/README.md),
 [`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/recipe/README.md),
-[`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/recipe/README.md).
+[`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/recipe/README.md),
+[`cve-2026-137827-apache-http2`](shields/cve-2026-137827-apache-http2/recipe/README.md).
 
 ## Structure
 
