@@ -39,6 +39,7 @@ Each directory under `shields/` contains the defensive mitigation source (eBPF L
 | [`cve-2026-120705-geoserver-xxe`](shields/cve-2026-120705-geoserver-xxe/) | `CVE-2026-120705` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping a plaintext WFS 2.0 `GetFeatureById` request whose `ID` carries XML markup, so `StoredQuery.compile()`'s unescaped `${ID}` substitution never reaches the parser as injected FES markup while ordinary WFS queries keep working. |
 | [`cve-2026-137827-apache-http2`](shields/cve-2026-137827-apache-http2/) | `CVE-2026-137827` | `bpf` | `mitigation` | Linux `lsm/bprm_check_security` | eBPF LSM shield refusing `execve` from tasks with `comm == "httpd"`, removing the command-execution step of the `mod_http2` host-name-lookup race endgame while HTTP/1.1 and HTTP/2 serving continues. |
 | [`cve-2026-151113-modphp-redirect`](shields/cve-2026-151113-modphp-redirect/) | `CVE-2026-151113` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping a plaintext chunked multipart `POST` whose chunk-size line has no hex digits before Apache 400s it, so the `ErrorDocument 400` reentry into `mod_php` and the nested shutdown that frees the SAPI state never run while normal traffic keeps serving. |
+| [`cve-2026-143945-node26-jsonparse`](shields/cve-2026-143945-node26-jsonparse/) | `CVE-2026-143945` | `bpf` | `mitigation` | `cgroup_skb/ingress` | Request filter dropping a plaintext JSON `POST` whose body prefix already shows deep nesting, so V8 14.6's `JSON.parse()` never runs the syntax-error path that unwinds its continuation stack out of order and frees a live handle block, while ordinary JSON round-trips keep working. |
 
 Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-2026-87902-wordpress/recipe/README.md),
 [`cve-2026-142487-joinly`](shields/cve-2026-142487-joinly/recipe/README.md),
@@ -46,7 +47,8 @@ Entries that ship a public reproducer: [`cve-2026-87902-wordpress`](shields/cve-
 [`cve-2026-142489-weborf`](shields/cve-2026-142489-weborf/recipe/README.md),
 [`cve-2026-145650-pnpm`](shields/cve-2026-145650-pnpm/recipe/README.md),
 [`cve-2026-137827-apache-http2`](shields/cve-2026-137827-apache-http2/recipe/README.md),
-[`cve-2026-151113-modphp-redirect`](shields/cve-2026-151113-modphp-redirect/recipe/README.md).
+[`cve-2026-151113-modphp-redirect`](shields/cve-2026-151113-modphp-redirect/recipe/README.md),
+[`cve-2026-143945-node26-jsonparse`](shields/cve-2026-143945-node26-jsonparse/recipe/README.md).
 
 ## Structure
 
